@@ -31,8 +31,15 @@ Get going:
 
 ```text
 // Destructure Person -> Vitals -> Height/Weight right in the parameter list
-calculate_bmi(({ name, vitals: { height, weight } }): Person): float {
-  return weight / (height * height);
+calculate_bmi(p: Person {
+    name: Name,
+    vitals: Vitals{
+        age: Age,
+        height: Height,
+        weight: Weight
+        }
+    }) : float {
+    return weight / (height * height);
 }
 ```
 
