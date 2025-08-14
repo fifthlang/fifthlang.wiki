@@ -44,4 +44,14 @@ Short, copyable snippets that mirror what’s covered by tests today.
 
 - p.Weight = p.Weight + 1;
 
+## Recursive destructuring (beyond C#)
+
+```text
+calculate_bmi(({ name, vitals: { height, weight } }): Person): float {
+  return weight / (height * height);
+}
+```
+
+See [[Recursive Destructuring]] for more.
+
 Note: Syntax is under active development; consult [[Language Guide]] and repository tests for latest details.

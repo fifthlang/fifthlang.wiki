@@ -86,7 +86,7 @@ Tests indicate destructuring into nested bindings in parameters:
 
 - foo(({name, vitals: { height, weight }}): Person): int { ... }
 
-Exact syntax is evolving; see recursive-destructuring tests.
+See [[Recursive Destructuring]] for a clear calculate_bmi example and why this capability (destructuring directly in parameter lists) is not currently available in C#.
 
 ## Types and inference
 

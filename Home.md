@@ -21,10 +21,24 @@ Get going:
 - [[Getting Started]] — build, test, and explore the repo
 - [[Language Guide]] — syntax, operators, and core constructs
 - [[Examples]] — short, skimmable snippets
+- [[Recursive Destructuring]] — powerful nested parameter patterns (beyond C#)
 - [[Contributing]] — how to help and what to expect
 - [[Roadmap]] — where we’re headed (and how to influence it)
 - [[Architecture]] — high-level components and flow
 - [[Next Steps]] — raw task list driving near-term work
+
+## Feature highlight: recursive destructuring (beyond C#)
+
+```text
+// Destructure Person -> Vitals -> Height/Weight right in the parameter list
+calculate_bmi(({ name, vitals: { height, weight } }): Person): float {
+  return weight / (height * height);
+}
+```
+
+- Bind nested properties at the function boundary; no boilerplate in the body
+- This direct parameter-list destructuring is not available in C#
+- See [[Recursive Destructuring]] for details
 
 ## Why fifthlang?
 
@@ -40,7 +54,7 @@ Functions and return types:
 
 ```text
 main(): int {
-	return 42;
+  return 42;
 }
 ```
 
@@ -48,11 +62,11 @@ Basic control flow and operators:
 
 ```text
 foo(x: int): string {
-	if (x <= 15) {
-		return "child";
-	} else {
-		return "adult";
-	}
+  if (x <= 15) {
+    return "child";
+  } else {
+    return "adult";
+  }
 }
 ```
 
