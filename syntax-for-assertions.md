@@ -1,19 +1,5 @@
 # Representing RDF Resources and Making Statements About Them
 
----
-id: rvj9q62i6j9myogllsrqrrp
-title: Assertion Syntax
-desc: ""
-updated: 1721628866808
-created: 1721628866808
-tags:
-  - 5th
-  - fifth
----
-See:
-	- [[me/projects/fifthlang/Language Design/Assertion Syntax|Assertion Syntax]]
-	- [[me/projects/fifthlang/Misc Documentation/Language Samples#Knowledge Management|Language Samples]]
-
 What are the possible kinds of syntactic sugar that can be used in representing assertions?
 ## Functional Notation
 
