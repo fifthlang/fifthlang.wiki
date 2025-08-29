@@ -114,7 +114,7 @@ But maybe it would be better to simply say that regardless of what the object-or
 
 Similarly, declaring or making a triple assertion can then become syntactic sugar for an RDF graph insertion statement. Maybe the embedding of RDF capabilities into a programming language is as simple as defining a few base class interfaces and some helper functions, and then having a language transformation interface that looks for clues about a thing being assertable, and basically adds a common interface to the basic class and a default implementation of a function on that interface that supplies the instance IRI. 
 
-Then all you need is the assertion syntax, and you automatically have the ability to make assertions about objects, assign values in assertions, and enable expressions as the subjects of assertions. Maybe even have an expression type that resolves to the IRI of an instance in the knowledge graph.
+Then all you need is the assertion syntax, and you automatically have the ability to make assertions about objects, assign values in assertions, and enable expressions as the subjects of assertions. Maybe even have an expression type that resolves to the IRI of an instance in the knowledge graph.  This might benefit from a simple keyword function, like `iriOf(eric)`.
 
 ```csharp
 public class Person : IAssertable<Person>
