@@ -165,6 +165,42 @@ someGraph.Merge(g);
 
 This instantiates a new in-memory graph called `g` that receives a couple of triples.  That graph is merged into the pre-existing graph `someGraph`. In the scope opening after the tmp graph is created, there are assignments to objects as well (`eric.dob = d;`).  They will continue to have their effect.
 
+
+### `with` syntax.
+
+Just as turtle has a syntax for making repeated statements about the same subject:
+```turtle
+:eric :age 71;
+    :dob "1926-05-17"^^xsd:date .
+```
+
+the with synax can serve the same purpose:
+
+```csharp
+public class Person : IAssertable<Person>
+{
+    public Uri GetInstanceUri() => new Uri("http://...");
+    public Uri GetTypeUri() => new Uri("http://...");
+    calulate_age(val: datetime): TimeSpan
+    {
+        return datetime.Now() - val;
+    }
+    foo(): void{
+        eric: Person("eric", "morecambe");
+        someGraph = <{
+            with eric
+            {
+                d: datetime = new datetime(1926, 5, 14);
+                dob = d;
+                age = calculate_age(d);
+            }
+        }>;
+    }
+}
+```
+
+I'm not sure it adds to readability and probably complicates everything.
+
 ## Conclusions
 
 Since all assertions and retractions happen to some graph, it must be in scope:
