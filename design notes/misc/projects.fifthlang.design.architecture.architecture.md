@@ -1,0 +1,73 @@
+---
+title: Architecture
+tags:
+  - 5th
+  - architecture
+  - design
+---
+- Major Components
+	- fifth.exe - CLI front end to the compiler and executor
+	- fifth.codegenerator.dll - components related to generation of #CIL
+	- fifth.metamodel.dll - Definitions of #AST elements, type system and type and symbol table management
+	- fifth.parser.dll - the low level lexer and parser code, and  visitors to build and annotate the #AST
+	- fifth.test.dll - unit test suites
+	- fifthlang.system.dll - a repository for built-in functions and other things that ought to be available to apps at runtime.
+- Key Classes or Subsystems
+	- type system
+		- FunctionalTypeChecker
+		  id:: 62108d66-fb66-4fab-95f3-f74197281ab0
+			- performs type checking, but calls back (through supplied callback functions) indicating whether a type had been found for a reference.
+		- FunctionSignature
+			- A representation of the types associated with a function definition (argument types and result type)
+		- FuncWrapper / Fun #obsolete
+			- A wrapper around any sort of function, to make it easier to extract and perform type checking on its type parameters and result type
+			- This becomes important when type checking is performed on functions that have been pushed onto the stack. The interpreter needs to know whether the types of the items below the function on the stack are compatible with the function. It could make use of reflection, but this is much simpler, and probably faster.
+			- Originates from interpreter
+		- GlobalBuiltinFunctions #unused #obsolete
+			- contains functions such as print, erad etc.
+			- Originates from interpreter
+		- InbuiltOperatorRegistry
+			- A helper class that scans all of the operators available on things like primitivetypes
+		- IScope
+			- interface for all AST elements that define a naming scope (and thus a symbol table)
+		- IType
+			- interface for all AST elements that have a type (and thus a name and [[me/projects/fifthlang/Type System/TypeId]])
+		- OperatorPrecedenceCalculator
+			- Helper class that works out the type of the result of an operation, and indicates what [[coercion]]s if any are required to perform it
+		- PrimitiveXXX
+			- helper classes containing metadata about the primitive types defined in the language
+		- SymbolTable
+			- A mapping of type names (strings) to symbol table entries. Symbol tables are owned and controlled by scopes
+		- TypeHelpers
+			- useful helper functions for things like type lookup operations
+		- TypeId
+			- numerical ID for type uniqueness. See [[me/projects/fifthlang/Type System/TypeId]] for more info
+		- TypeMappings
+			- [[Code Generation]] helper class to assist with conversion from #fifth types
+		- TypeRegistry
+			- A lookup table for all type definitions (whether primitive or user defined). Maps from [[me/projects/fifthlang/Type System/TypeId]] to IType
+		- UserDefinedType
+			- A class type definition
+	- visitors
+		- Parsing Phases
+			- AstBuilderVisitor
+				- Converts the parse tree (the tree created by ANTLR) into a useful format representing the logic structure of a program
+			- BuiltinInjectorVisitor
+				- Add builtin functions into the AST as though they had been parsed
+			- CompoundVariableSplitterVisitor
+				- Splits variable names containing sub-property dot notations into a set of substrings
+			- OverloadGatheringVisitor
+				- gathers all the overloads for a given function together allowing them to be treated as a single function
+			- OverloadTransformingVisitor
+				- transforms all of the clauses of an overloaded function into a single entry function plus a set of disambiguated sub functions that the guard function dispatches to.
+			- SymbolTableBuilderVisitor
+				- captures and records symbols defined for variables, types etc
+			- TypeAnnotatorVisitor
+				- Uses the [FunctionalTypeChecker](((62108d66-fb66-4fab-95f3-f74197281ab0))).  If a type match is found, it will attach a [[me/projects/fifthlang/Type System/TypeId]] to the AST element
+			- VerticalLinkageVisitor
+				- Walks the AST attaching child nodes to their parents (to allow them to traverse up to find things like scopes and symbol tables)
+		- Code Generation
+			- CodeGenVisitor
+			- PrintGenerator
+			- LocalDeclsGatherer
+- [[fifthlang/architecture/Compilation Process]]

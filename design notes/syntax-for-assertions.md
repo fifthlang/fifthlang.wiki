@@ -1,6 +1,7 @@
 # Representing RDF Resources and Making Statements About Them
 
 What are the possible kinds of syntactic sugar that can be used in representing assertions?
+
 ## Functional Notation
 
 ```
@@ -32,7 +33,7 @@ a.f(b); ~> <a,f,b>
 alice.like(bob);
 ```
 
-### Sugaring the Syntax
+### Lowering the Assertion Syntax
 
 Functional syntax means that as far as the parser and the AST are concerned, there need not be any difference between regular operations and those making assertions and retractions.  The only thing that marks an operation as being an assertion is the type of the thing having assertions made about it.
 
@@ -114,7 +115,7 @@ But maybe it would be better to simply say that regardless of what the object-or
 
 Similarly, declaring or making a triple assertion can then become syntactic sugar for an RDF graph insertion statement. Maybe the embedding of RDF capabilities into a programming language is as simple as defining a few base class interfaces and some helper functions, and then having a language transformation interface that looks for clues about a thing being assertable, and basically adds a common interface to the basic class and a default implementation of a function on that interface that supplies the instance IRI. 
 
-Then all you need is the assertion syntax, and you automatically have the ability to make assertions about objects, assign values in assertions, and enable expressions as the subjects of assertions. Maybe even have an expression type that resolves to the IRI of an instance in the knowledge graph.  This might benefit from a simple keyword function, like `iriOf(eric)`.
+Then all you need is the assertion syntax, and you automatically have the ability to make assertions about objects, assign values in assertions, and enable expressions as the subjects of assertions. Maybe even have an expression type that resolves to the IRI of an instance in the knowledge graph. This might benefit from a simple keyword function, like `iriOf(eric)`.
 
 ```csharp
 public class Person : IAssertable<Person>
@@ -165,7 +166,6 @@ someGraph.Merge(g);
 
 This instantiates a new in-memory graph called `g` that receives a couple of triples.  That graph is merged into the pre-existing graph `someGraph`. In the scope opening after the tmp graph is created, there are assignments to objects as well (`eric.dob = d;`).  They will continue to have their effect.
 
-
 ### `with` syntax.
 
 Just as turtle has a syntax for making repeated statements about the same subject:
@@ -175,7 +175,6 @@ Just as turtle has a syntax for making repeated statements about the same subjec
 ```
 
 the with synax can serve the same purpose:
-
 ```csharp
 public class Person : IAssertable<Person>
 {
@@ -200,6 +199,10 @@ public class Person : IAssertable<Person>
 ```
 
 I'm not sure it adds to readability and probably complicates everything.
+
+## Problems with the Regular Object Accessor Syntax
+
+
 
 ## Conclusions
 
@@ -259,3 +262,4 @@ might equate to:
 	  . . . 
 ```
       
+%% vim: set ts=2 sw=2 tw=120 et foldmethod=syntax foldlevelstart=20 : %%

@@ -1,0 +1,57 @@
+# AST Structure
+
+---
+title: Fifth AST
+date: 2022-09-02T10:40:00
+---
+- AST Structure
+  - AstNode
+    - Definitions (listing all the attributes, structure and behaviour of a thing)
+      - Assembly
+      - MemberDef
+        - FieldDef
+        - ==InferenceRuleDef==
+        - ParamDef
+        - ParamDescructureDef
+        - PropertyBindingDef
+        - PropertyDef
+        - MethodDef
+      - TypeDef
+        - ClassDef
+        - StructDef
+      - LambdaDef
+      - ==InferenceRule==
+    - References (referencing a type definition, such as in an expression)
+      - AssemblyRef
+      - MemberRef
+      - ==TypeRef==
+      - VarRef
+      - ==GraphNamespaceAlias==
+    - Statement
+      - AssignmentStmt
+      - BlockStmt
+      - ExpStmt
+      - ForStmt
+      - ForeachStmt
+      - [GuardStmt]([[5th/AST/GuardStmt]])
+      - IfElseStmt
+      - ReturnStmt
+      - VarDeclStmt
+      - WhileStmt
+      - KnowledgeMgmtStmt
+        - [AssertionStmt]([[5th/AST/AssertionStatement]])
+        - RetractionStmt
+        - WithScopeStmt
+    - Expression
+      - BinaryExp
+      - CastExp
+      - FuncCallExp
+      - LiteralExp
+      - MemberAccessExp
+      - ObjectInstantiationExp
+      - UnaryExp
+      - ==VarRefExp==
+      - List
+      - ==Atom==
+      - ==Triple==
+      - ==Graph==
