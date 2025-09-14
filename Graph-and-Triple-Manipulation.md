@@ -21,7 +21,7 @@ Here's a few random ideas:
 t1: triple = <a:x, b:y, c:z>";  // construct a single triple
 t2: triple = <a:m, b:n, c:o>";
 g1: graph = t1+t2;              // construct a graph from one or more triples
-ts: [triple] = [<a:q, b:e, i> from i in range(0, 20)];  // construct a list of triples
+ts: [triple] = [<a:q, b:e, i> from i in range(0, 20)];  // construct a list of triples, using C# variable
 g2: graph = g1 + ts;            // add a list of triples to a graph
 g3: graph = g2 - t1;            // remove triples from a graph (same as 'retract'?)
 g4: graph = g3 - g1;            // remove all triples in g3 that are also in g1
