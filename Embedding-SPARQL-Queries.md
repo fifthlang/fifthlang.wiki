@@ -16,3 +16,54 @@ The syntax:
 ```csharp
 <<{some query}>> from store
 ```
+
+There are a few options that might look nice:
+
+1. The plain old functional syntax, treating the `store` as just another object.
+
+```csharp
+store.query("""
+  some query
+  """)
+```
+
+This is familiar, but has the SPARQL query as just a string, making strong type support harder since it would require the addition of string interpolation syntax.
+
+2. Erlang generator-style syntax
+
+```csharp
+<<{some query}>> <:- store
+```
+
+The specific symbol doesn't matter particularly, `<:-` could just as easily be `<-` as in other languages.  But the point could be to define a source for the query, and a means to define multiple such sources if need be:
+
+```csharp
+g1: graph = . . . ;
+g2: graph = . . . ;
+
+g3: graph = <<{some query}>> <:- g1;
+g4: graph = <<{some other query}>> <:- g2;
+g5: graph = g3 + g4;
+```
+
+queries themselves shoiuld be first class citizens in the type system, perhaps:
+
+
+```csharp
+rq1: query = <<{some query}>>;
+rq2: query = <<{some other query}>>;
+
+g1: graph = . . . ;
+g2: graph = . . . ;
+g3: graph = rq1 <- g1;
+g4: graph = rq2 <- g2;
+g5: graph = g3 + g4;
+```
+
+Which would certainly help to make graph construction and manipulation clean.
+
+If list comprehensions followed the Erlang approach, with multiple generators, then we might allow something like this
+
+```csharp
+people: [Person] = [{ . . . }: Person from g4 + g5] 
+```
