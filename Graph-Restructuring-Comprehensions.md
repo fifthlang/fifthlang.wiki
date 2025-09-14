@@ -76,3 +76,8 @@ g: graph = <<{
   WHERE  { ?p org:uid ?name; foaf:age ?age }
 }>> from store;
 ```
+
+## Outstanding Questions
+
+1. How do you do this recursively
+2. How do you use this syntax to construct a single object using object instantiation syntax?
