@@ -69,4 +69,4 @@ people: [Person] = [{ . . . }: Person from g4 + g5] ;
 people2: [Person] = [{ . . . }: Person from g4 + g5 where g4 <- rq1 from g1, g5 <- rq2 from g2] ;
 ```
 
-The emphasis here, is very much on the construction and manipulation of whole graphs. 
+The emphasis here, is very much on the construction and manipulation of whole graphs. See [[Graph Restructuring Comprehensions]] for syntax that relates to getting from a source `graph` type to an object or list of objects.
