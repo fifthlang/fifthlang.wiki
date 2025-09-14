@@ -12,3 +12,21 @@ g3: graph = rq1 <- g1;
 g4: graph = rq2 <- g2;
 g5: graph = g3 + g4;
 ```
+
+The clean format makes it easier to read and understand the code, and that's the point of all this syntactic sugar.  So, the question is - how much language built-in support should there be for composition and manipulation of graphs, triples, stores, IRIs etc?
+
+Here's a few random ideas:
+
+```csharp
+t1: triple = <a:x, b:y, c:z>";  // construct a single triple
+t2: triple = <a:m, b:n, c:o>";
+g1: graph = t1+t2;              // construct a graph from one or more triples
+ts: [triple] = [<a:q, b:e, i> from i in range(0, 20)];  // construct a list of triples
+g2: graph = g1 + ts;            // add a list of triples to a graph
+g3: graph = g2 - t1;            // remove triples from a graph (same as 'retract'?)
+g4: graph = g3 - g1;            // remove all triples in g3 that are also in g1
+g5: graph = store - g4;         // same, only for whole graph of a remote store
+ts2: [triple] = g6;             // implicit cast of a graph into list of triples
+ts3: [triple] = rq1 <- store;   // and implicit conversion in the other direction too
+```
+
