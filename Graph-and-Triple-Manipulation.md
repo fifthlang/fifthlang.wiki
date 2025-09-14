@@ -30,3 +30,6 @@ ts2: [triple] = g6;             // implicit cast of a graph into list of triples
 ts3: [triple] = rq1 <- store;   // and implicit conversion in the other direction too
 ```
 
+## Implementation
+
+Presumably this can all be achieved through the construction of a set of graph manipulation primitives (in the class `KG`) that can be bound to and lowered-from the arithmentic operators shown above.  That is, `g1 + g2`. would be lowered to a call to `KG.Merge(g1, g2)`.
