@@ -1,4 +1,8 @@
-The aim of "*Graph Restructuring Comprehensions*" is to combine a syntax similar to 5th's object destructuring (called 'restructuring' since we're building objects, not breaking them down), the query syntax from SPARQL and the list comprehension syntax to allow a seamless representation of the mapping between a result retrieved via a normal SPARQL query and the object properties of a sequence of object instances.  In practice, this may end up looking a lot like [Erlang List Comprehensions](https://www.erlang.org/doc/system/list_comprehensions.html). See [[lists]] for more discussions.
+The aim of "*Graph Restructuring Comprehensions*" is to combine a syntax similar to 5th's object destructuring (called 'restructuring' since we're building objects, not breaking them down), the query syntax from SPARQL and the list comprehension syntax to allow a seamless representation of the mapping between a result retrieved via a normal SPARQL query and the object properties of a sequence of object instances.  In practice, this may end up looking a lot like [Erlang List Comprehensions](https://www.erlang.org/doc/system/list_comprehensions.html). 
+
+See also:
+- [[lists]] for syntax related to comprehensions
+- [[Embedding SPARQL Queries]] for syntax related to using SPARQL directly within source code.
 
 ## Tabular Queries
 
