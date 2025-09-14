@@ -2,3 +2,4 @@ This page is a table of contents for various fragments related to the language d
 
 - [[Graph Restructuring Comprehensions]] - how to construct a bunch of object instances from a SPARQL query.
 - [[destructuring]]
+- [[guard patterns]]
