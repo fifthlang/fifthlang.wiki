@@ -26,6 +26,7 @@ Get going:
 - [[Roadmap]] — where we’re headed (and how to influence it)
 - [[Architecture]] — high-level components and flow
 - [[Next Steps]] — raw task list driving near-term work
+- [[Language Design]] - design notes on syntax, semantics and related issues 
 
 ## Feature highlight: recursive destructuring (beyond C#)
 
