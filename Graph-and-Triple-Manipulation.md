@@ -18,8 +18,8 @@ The clean format makes it easier to read and understand the code, and that's the
 Here's a few random ideas:
 
 ```csharp
-t1: triple = <a:x, b:y, c:z>";  // construct a single triple
-t2: triple = <a:m, b:n, c:o>";
+t1: triple = <a:x, b:y, c:z>;   // construct a single triple
+t2: triple = <a:m, b:n, c:o>;
 g1: graph = t1+t2;              // construct a graph from one or more triples
 ts: [triple] = [<a:q, b:e, i> from i in range(0, 20)];  // construct a list of triples, using C# variable
 g2: graph = g1 + ts;            // add a list of triples to a graph
