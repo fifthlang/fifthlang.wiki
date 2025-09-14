@@ -61,9 +61,10 @@ g5: graph = g3 + g4;
 ```
 
 Which would certainly help to make graph construction and manipulation clean.
-
-If list comprehensions followed the Erlang approach, with multiple generators, then we might allow something like this
+Composition of graphs would allow the formation of a single source graph during query.  At what cost, I'm not sure.
+If list comprehensions followed the Erlang approach, with multiple generators, then we might allow something that forms a source graph
 
 ```csharp
-people: [Person] = [{ . . . }: Person from g4 + g5] 
+people: [Person] = [{ . . . }: Person from g4 + g5] ;
+people2: [Person] = [{ . . . }: Person from g4 + g5 where g4 <- rq1 from g1, g5 <- rq2 from g2] ;
 ```
