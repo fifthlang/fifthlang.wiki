@@ -51,7 +51,7 @@ Follows the 5th object instantiation syntax.  However, it allows the SPARQL vari
 
 Being graph-structured, a graph result set has no natural ordering to use to step through the results to instantiate objects and to pick values to assign to the instances' properties.  
 
-In that case, the graph can be pulled back and stored into a graph object:
+In that case, the graph can be pulled back and stored into a `graph` object:
 
 Consider this little query that builds a graph rather than a tabular result set.
 
@@ -64,7 +64,7 @@ CONSTRUCT { ?p x:name ?name; x:age ?age }
 WHERE  { ?p org:uid ?name; foaf:age ?age }
 ```
 
-we can build a graph object by running the query against a store or other graph.
+we can build a `graph` object by running the query against a `store` or other `graph`.
 
 ```csharp
 g: graph = <<{

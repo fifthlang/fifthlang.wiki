@@ -148,6 +148,7 @@ public class Person : IAssertable<Person>
 ```
 
 The `<{` punctuation could act as a signal to start creating a graph (in memory). The assignment in the block is assumed to result in immediate assertions into the graph.
+
 ```csharp
 var eric = new Person("eric", "morecambe");
 IGraph g = new Graph();
@@ -174,7 +175,7 @@ Just as turtle has a syntax for making repeated statements about the same subjec
     :dob "1926-05-17"^^xsd:date .
 ```
 
-the with synax can serve the same purpose:
+the `with` syntax can serve the same purpose:
 ```csharp
 public class Person : IAssertable<Person>
 {

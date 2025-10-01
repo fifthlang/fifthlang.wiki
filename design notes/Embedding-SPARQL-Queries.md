@@ -62,11 +62,21 @@ g5: graph = g3 + g4;
 
 Which would certainly help to make graph construction and manipulation clean.  Composition of graphs would allow the formation of a single source graph during query.  At what cost, I'm not sure.
 
-List comprehensions could followed the Erlang approach, with multiple generators defined in the comprehension, then we might allow something that forms a single source graph out of the generators defined in the comprehension, like so:
+List comprehensions could follow the Erlang approach, with multiple generators defined in the comprehension, then we might allow something that forms a single source graph out of the generators defined in the comprehension, like so:
 
 ```csharp
 people: [Person] = [{ . . . }: Person from g4 + g5] ;
-people2: [Person] = [{ . . . }: Person from g4 + g5 where g4 <- rq1 from g1, g5 <- rq2 from g2] ;
+people2: [Person] = [{ . . . }: Person from g4 + g5 
+  where g4 <- rq1 from g1, g5 <- rq2 from g2] ;
 ```
 
 The emphasis here, is very much on the construction and manipulation of whole graphs. See [[Graph Restructuring Comprehensions]] for syntax that relates to getting from a source `graph` type to an object or list of objects.
+
+To acheive this kind of syntax we need the following:
+
+1. Native data types for `triple`, and `graph`.
+1. Composition of graphs and triples.
+1. Native data types for `query`
+1. List Comprehensions mapping onto LINQ Select Statements
+1. `from` syntax for application of a `query` to a `graph`.
+1. `<-` (generator `let` decl ??) for declaring a comprehension generator
