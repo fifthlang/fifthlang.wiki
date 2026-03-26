@@ -14,6 +14,7 @@
   - QuadStore Repository Pattern
 
 ## Medium Term
+- Debugging Experience
 - Type inference beyond simple promotions
 - Object/Triple-store round tripping
 - Tutorials
