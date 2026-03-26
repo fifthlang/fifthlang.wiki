@@ -12,7 +12,8 @@ High-level direction and milestones for fifthlang. See [[Next Steps]] for the ra
 - [x] Improve error reporting (lexer/parser) and diagnostics
 - [x] Strengthen TypeAnnotationVisitor rules and messaging
 - [x] Expand list literals and comprehension semantics
-- ~~Add more end-to-end IL tests, including varied return types~~ (IL generation pipeline dropped in favour of Roslyn backend)
+- ~~Add more end-to-end IL tests, including varied return types~~
+  (IL generation pipeline dropped in favour of Roslyn backend)
 
 ## Mid-term (3-6 months)
 
